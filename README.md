@@ -13,6 +13,9 @@
 - 620개를 다 보기 전에는 같은 말씀이 다시 나오지 않아요. 위젯의 ↻를 누르면 다른 말씀, 글을 누르면 앱이 열려요.
 - 앱: 오늘의 말씀, 주제·검색으로 모아보기, 간직한 말씀, 위젯에 걸기, 나누기
 
+### 소개 페이지
+저장소 맨 위의 `index.html`이 앱 소개·내려받기 페이지예요. GitHub Pages를 켜면 https://min90dev.github.io/buddha-words-widget/ 에서 열려요. 오늘의 말씀도 한 줄 보여 줘요.
+
 ### 내려받기
 - 한국어판: [apk/buddha-widget-ko.apk](apk/buddha-widget-ko.apk)
 - 영문판: [apk/buddha-widget-en.apk](apk/buddha-widget-en.apk) (패키지가 달라 두 앱을 함께 설치할 수 있어요)
@@ -59,6 +62,9 @@ A **1×4 Android home-screen widget** (plus a small app) that shows a new Buddhi
 - Every saying carries its source, and teachers' sayings name the speaker. Popular quotes misattributed to the Buddha are left out.
 - No saying repeats until all 620 have been shown. Tap ↻ on the widget for another; tap the text to open the app.
 - App: today's saying, browse by theme or search, saved sayings, put any saying on the widget, share.
+
+### Web page
+`index.html` at the top of the repository is a page that introduces the app and links the downloads. Once GitHub Pages is turned on, it opens at https://min90dev.github.io/buddha-words-widget/ and shows a saying of the day.
 
 ### Download
 - English: [apk/buddha-widget-en.apk](apk/buddha-widget-en.apk)

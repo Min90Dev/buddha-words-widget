@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부처님 말씀 위젯 · Buddha's Words Widget</title>
+<meta name="description" content="매일 바뀌는 부처님 말씀 1×4 안드로이드 홈 화면 위젯 · A 1×4 Android home screen widget with a new Buddha saying every day">
+<style>
+:root{--bg:#f7f1e6;--card:#fffaf1;--ink:#3b2f22;--soft:#7a6a57;--gold:#b07a3f;--line:#e6d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1813;--card:#28211a;--ink:#efe4d2;--soft:#b9a68c;--gold:#d39b5c;--line:#3d3329}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.brand svg{width:34px;height:34px;color:var(--gold)}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+h1{font-size:30px;line-height:1.35;margin:36px 0 8px}
+.lead{color:var(--soft);margin:0 0 26px}
+.today{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;margin:0 0 30px}
+.today .k{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.04em}
+.today q{display:block;font-family:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;font-size:22px;line-height:1.6;margin:10px 0 12px;quotes:none}
+.today .src{font-size:14px;color:var(--soft)}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 10px}
+.btn{display:inline-block;text-decoration:none;background:var(--gold);color:#fff;border-radius:12px;padding:12px 20px;font-weight:700}
+.btn.alt{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+.small{font-size:14px;color:var(--soft)}
+h2{font-size:20px;margin:36px 0 10px}
+ul,ol{padding-left:22px;margin:0}
+li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.f b{display:block;margin-bottom:4px}
+.f span{font-size:15px;color:var(--soft)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+a{color:var(--gold)}
+[data-l]{display:none}
+html[lang=ko] [data-l=ko],html[lang=en] [data-l=en]{display:revert}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 10c-5 7-7 14-7 20 0 6 3 11 7 14 4-3 7-8 7-14 0-6-2-13-7-20z"/><path d="M12 24c0 11 7 19 17 21-5-4-8-9-8-15 0-2 0-3 .5-4.5C18 25 15 24 12 24zM52 24c-3 0-6 1-9.5 1.5.5 1.5.5 2.5.5 4.5 0 6-3 11-8 15 10-2 17-10 17-21z"/><path d="M10 48h44c-3 4-11 6-22 6s-19-2-22-6z"/></svg>
+    <span data-l="ko">부처님 말씀</span><span data-l="en">Buddha's Words</span>
+  </div>
+  <button class="lang" id="lang" type="button">English</button>
+</header>
+
+<h1 data-l="ko">매일 하나씩,<br>마음을 쉬게 하는 말씀</h1>
+<h1 data-l="en">One saying a day<br>to settle the mind</h1>
+<p class="lead" data-l="ko">자정마다 새 말씀으로 바뀌는 1×4 안드로이드 홈 화면 위젯이에요. 인터넷 없이 돌아가요.</p>
+<p class="lead" data-l="en">A 1×4 Android home screen widget that shows a new saying every midnight. It works offline.</p>
+
+<div class="today" id="today" aria-live="polite">
+  <div class="k" id="tk"><span data-l="ko">오늘의 말씀</span><span data-l="en">Today's saying</span></div>
+  <q id="tq">…</q>
+  <div class="src" id="ts"></div>
+</div>
+
+<div class="dl">
+  <a class="btn" href="apk/buddha-widget-ko.apk" download><span data-l="ko">한국어판 내려받기</span><span data-l="en">Korean APK</span></a>
+  <a class="btn alt" href="apk/buddha-widget-en.apk" download><span data-l="ko">영문판 내려받기</span><span data-l="en">Download (English)</span></a>
+</div>
+<p class="small" data-l="ko">버전 1.2 · 안드로이드 7 이상 · 두 앱은 따로 설치할 수 있어요.</p>
+<p class="small" data-l="en">Version 1.2 · Android 7 or later · The two apps can be installed side by side.</p>
+
+<h2 data-l="ko">무엇이 들어 있나요</h2><h2 data-l="en">What's inside</h2>
+<div class="grid">
+  <div class="f"><b data-l="ko">말씀 620개</b><b data-l="en">620 sayings</b>
+    <span data-l="ko">부처님 말씀 406개와 선사·고승의 불교 문구 214개. 모두 출처를 적었어요.</span>
+    <span data-l="en">406 sayings of the Buddha and 214 words of Buddhist teachers, each with its source.</span></div>
+  <div class="f"><b data-l="ko">반복 없이</b><b data-l="en">No repeats</b>
+    <span data-l="ko">620개를 다 보기 전에는 같은 말씀이 다시 나오지 않아요. ↻로 다른 말씀을 볼 수 있어요.</span>
+    <span data-l="en">No saying comes back until all 620 have shown. Tap ↻ for another.</span></div>
+  <div class="f"><b data-l="ko">잠금화면 위젯</b><b data-l="en">Lock screen</b>
+    <span data-l="ko">잠금화면 위젯을 지원하는 휴대폰에서는 잠금화면에도 큰 글씨로 놓을 수 있어요.</span>
+    <span data-l="en">On phones that support lock screen widgets, it goes there too, in larger type.</span></div>
+  <div class="f"><b data-l="ko">매일 알림</b><b data-l="en">Daily reminder</b>
+    <span data-l="ko">오늘의 말씀을 매일 정한 시간에 알림으로 받아요. 기본은 오전 8시예요.</span>
+    <span data-l="en">Get the day's saying as a notification at a time you choose, 8 AM by default.</span></div>
+</div>
+
+<h2 data-l="ko">설치하기</h2><h2 data-l="en">How to install</h2>
+<ol data-l="ko">
+  <li>휴대폰에서 APK를 내려받아 열어요. '출처를 알 수 없는 앱' 안내가 뜨면 허용해 주세요.</li>
+  <li>홈 화면 빈 곳을 길게 누르고 <b>위젯</b>을 열어요.</li>
+  <li>'부처님 말씀'의 <b>오늘의 부처님 말씀</b>을 홈 화면에 끌어다 놓아요.</li>
+</ol>
+<ol data-l="en">
+  <li>Download the APK on your phone and open it. Allow installs from unknown sources if asked.</li>
+  <li>Press and hold an empty spot on the home screen and open <b>Widgets</b>.</li>
+  <li>Drag <b>Daily Buddha Words</b> onto the home screen.</li>
+</ol>
+
+<h2 data-l="ko">말씀과 번역에 대해</h2><h2 data-l="en">About the texts</h2>
+<p data-l="ko">고대 원문(빨리어·한문)과 SuttaCentral의 Bhikkhu Sujato 영역(CC0)을 바탕으로 새로 옮긴 문장이라, 널리 알려진 번역과 표현이 다를 수 있어요. 전문가 검토는 받지 않았어요. 불교 문구는 부처님 말씀과 구분해 누구의 말인지 적었어요.</p>
+<p data-l="en">The sayings are fresh renderings from the ancient Pali and Chinese originals and Bhikkhu Sujato's CC0 translations on SuttaCentral, so wording may differ from familiar translations. They have not been reviewed by a scholar. Words of later teachers are labeled apart from the Buddha's own.</p>
+
+<footer>
+  <a href="https://github.com/Min90Dev/buddha-words-widget">GitHub</a> ·
+  <span data-l="ko">원본 코드와 말씀 데이터</span><span data-l="en">source code and saying data</span>
+</footer>
+</div>
+<script>
+(function(){
+  var html=document.documentElement, btn=document.getElementById('lang');
+  var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+  var lang=saved||((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en');
+  var cache={};
+  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  function show(rows){
+    if(!rows.length)return;
+    var r=rows[hash(today())%rows.length];
+    var isB=r[0]==='B';
+    document.getElementById('tq').textContent=r[2];
+    var label=lang==='ko'?(isB?'부처님 말씀':'불교 문구'):(isB?"The Buddha":"Buddhist teacher");
+    document.getElementById('ts').textContent=label+' · '+r[3];
+  }
+  function load(){
+    var f=lang==='ko'?'data/quotes.tsv':'data/quotes_en.tsv';
+    if(cache[f]){show(cache[f]);return}
+    fetch(f).then(function(x){return x.text()}).then(function(t){
+      cache[f]=t.split('\n').filter(Boolean).map(function(l){return l.split('\t')}).filter(function(c){return c.length>=4});
+      show(cache[f]);
+    }).catch(function(){document.getElementById('today').style.display='none'});
+  }
+  function set(l){
+    lang=l; html.lang=l; btn.textContent=l==='ko'?'English':'한국어';
+    try{localStorage.setItem('lang',l)}catch(e){}
+    load();
+  }
+  btn.onclick=function(){set(lang==='ko'?'en':'ko')};
+  set(lang);
+})();
+</script>
+</body>
+</html>
