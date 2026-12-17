@@ -17,6 +17,7 @@ public class Widget extends AppWidgetProvider {
     static final String NEXT = "net.maeum.buddha.NEXT";
     static final String TICK = "net.maeum.buddha.TICK";
     static final int IMMUTABLE = 0x04000000; // PendingIntent.FLAG_IMMUTABLE (API 23)
+    static final String HOST_CATEGORY = "appWidgetCategory"; // AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY (API 17); 2 = lock screen
 
     static final int LAYOUT = 0x7f020000, ID_BODY = 0x7f050000, ID_TEXT = 0x7f050001, ID_SRC = 0x7f050002, ID_NEXT = 0x7f050003;
 
@@ -55,18 +56,22 @@ public class Widget extends AppWidgetProvider {
     static void render(Context c, AppWidgetManager m, int id) {
         int idx = Quotes.todayIndex(c);
         Quotes.Q q = Quotes.all(c).get(idx);
-        int w = 0, h = 0;
+        int w = 0, h = 0, cat = 1;
         try { // portrait: width = MIN_WIDTH, height = MAX_HEIGHT
             Bundle o = m.getAppWidgetOptions(id);
             w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
             h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+            cat = o.getInt(HOST_CATEGORY, 1);
         } catch (Exception e) {}
-        int[] f = Pick.fit(q.text.length(), w, h, L.EM);
+        // On the lock screen (category 2) or when resized tall, let the saying grow.
+        boolean big = (cat & 2) != 0 || h >= 120;
+        int[] f = Pick.fit(q.text.length(), w, h, L.EM, big);
         RemoteViews v = new RemoteViews(c.getPackageName(), LAYOUT);
         v.setTextViewText(ID_TEXT, q.text);
         v.setTextViewTextSize(ID_TEXT, TypedValue.COMPLEX_UNIT_SP, f[0] / 10f);
         v.setInt(ID_TEXT, "setMaxLines", f[1]);
         v.setTextViewText(ID_SRC, (q.buddha() ? L.BUDDHA_PREFIX : "") + q.source);
+        v.setTextViewTextSize(ID_SRC, TypedValue.COMPLEX_UNIT_SP, f[0] >= 180 ? 12f : 10f);
 
         Intent open = new Intent(c, Main.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);

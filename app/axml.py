@@ -19,6 +19,7 @@ ATTR = {
     'lineSpacingMultiplier': 16843288, 'updatePeriodMillis': 16843344, 'initialLayout': 16843345,
     'previewImage': 16843482, 'resizeMode': 16843619, 'minResizeWidth': 16843669, 'minResizeHeight': 16843670,
     'fontFamily': 16843692,
+    'initialKeyguardLayout': 16843714, 'widgetCategory': 16843716,
 }
 T_REF, T_STR, T_FLOAT, T_DEC, T_HEX, T_BOOL = 0x01, 0x03, 0x04, 0x10, 0x11, 0x12
 T_DIM, T_COLOR = 0x05, 0x1c
@@ -129,7 +130,7 @@ LANG = (sys.argv[2] if len(sys.argv) > 2 else 'ko')
 PKG = 'net.maeum.buddha' if LANG == 'ko' else 'net.maeum.buddha.' + LANG
 LABELS = {'ko': ('부처님 말씀', '오늘의 부처님 말씀'), 'en': ("Buddha's Words", 'Daily Buddha Words')}
 APP_LABEL, WIDGET_LABEL = LABELS[LANG]
-VERSION_CODE, VERSION_NAME = 1, '1.0'
+VERSION_CODE, VERSION_NAME = 2, '1.1'
 TYPES = [
     ('drawable', [('widget_bg', 'res/drawable/widget_bg.xml'), ('btn_bg', 'res/drawable/btn_bg.xml')]),
     ('layout', [('widget', 'res/layout/widget.xml')]),
@@ -170,7 +171,9 @@ def widget_info():
     return ('appwidget-provider', [A('minWidth', dp(250)), A('minHeight', dp(40)),
         A('updatePeriodMillis', (T_DEC, 3 * 3600 * 1000)), A('initialLayout', ref('layout/widget')),
         A('previewImage', ref('mipmap/ic_launcher')),
-        A('resizeMode', (T_HEX, 3)), A('minResizeWidth', dp(180)), A('minResizeHeight', dp(40))], [])
+        A('resizeMode', (T_HEX, 3)), A('minResizeWidth', dp(180)), A('minResizeHeight', dp(40)),
+        # home_screen | keyguard: also offered on the lock screen where the phone supports it
+        A('widgetCategory', (T_HEX, 1 | 2)), A('initialKeyguardLayout', ref('layout/widget'))], [])
 
 def shape(color, radius):
     return ('shape', [A('shape', (T_DEC, 0))], [

@@ -52,11 +52,17 @@ public final class Pick {
      * (0 = unknown). Returns {size in sp x 10, max lines}.
      */
     public static int[] fit(int len, int wDp, int hDp, float em) {
+        return fit(len, wDp, hDp, em, false);
+    }
+
+    /** big: the widget sits on the lock screen or was made tall, so larger type is allowed. */
+    public static int[] fit(int len, int wDp, int hDp, float em, boolean big) {
         if (wDp <= 0) wDp = 260;
-        if (hDp <= 0) hDp = 80;
+        if (hDp <= 0) hDp = big ? 160 : 80;
         float textW = wDp - 14 - 6 - 38 - 4;     // paddings and the refresh button
         float textH = hDp - 12 - 15;             // paddings and the source line
-        float[] sizes = {16f, 15f, 14f, 13f, 12f, 11f};
+        float[] sizes = big ? new float[]{24f, 22f, 20f, 18f, 17f, 16f, 15f, 14f, 13f, 12f, 11f}
+                            : new float[]{16f, 15f, 14f, 13f, 12f, 11f};
         int lines = 1;
         for (float sz : sizes) {
             int perLine = Math.max(1, (int) (textW / (sz * em)));

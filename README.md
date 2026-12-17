@@ -17,6 +17,12 @@
 - 한국어판: [apk/buddha-widget-ko.apk](apk/buddha-widget-ko.apk)
 - 영문판: [apk/buddha-widget-en.apk](apk/buddha-widget-en.apk) (패키지가 달라 두 앱을 함께 설치할 수 있어요)
 
+### 잠금화면 위젯 (버전 1.1부터)
+위젯을 잠금화면에도 놓을 수 있어요. 잠금화면에 놓으면 글씨가 커져서 한눈에 읽혀요.
+- **되는 휴대폰:** 잠금화면 위젯을 지원하는 기기만 보여요. 픽셀은 안드로이드 16 QPR2(2025년 12월 업데이트) 이후, 픽셀 태블릿은 2024년부터 지원해요. 삼성 갤럭시는 One UI 8 이후 일부 기기에서 다른 앱의 잠금화면 위젯을 지원한다고 알려져 있는데, 직접 확인하지는 못했어요. 지원하지 않는 휴대폰에서는 홈 화면 위젯만 그대로 쓸 수 있어요.
+- **놓는 법(픽셀):** 설정 > 디스플레이 및 터치 > 잠금 화면에서 '잠금 화면의 위젯'을 켜고, 잠금화면을 왼쪽으로 밀어 위젯 화면을 연 뒤 위젯을 길게 눌러 편집 모드에서 '오늘의 부처님 말씀'을 추가해요. 메뉴 이름은 기기마다 조금 다를 수 있어요.
+- 잠금화면에서 말씀을 누르면 앱이 열리기 전에 잠금 해제를 먼저 요청해요.
+
 ### 설치와 위젯 놓기
 1. 휴대폰에서 APK를 열어 설치해요. '출처를 알 수 없는 앱' 안내가 뜨면 허용해 주세요. (안드로이드 7 이상)
 2. 홈 화면 빈 곳을 길게 누르고 **위젯**을 열어요.
@@ -51,6 +57,12 @@ A **1×4 Android home-screen widget** (plus a small app) that shows a new Buddhi
 ### Download
 - English: [apk/buddha-widget-en.apk](apk/buddha-widget-en.apk)
 - Korean: [apk/buddha-widget-ko.apk](apk/buddha-widget-ko.apk) (different package, so both can be installed)
+
+### Lock screen widget (from version 1.1)
+The widget can also sit on the lock screen, where the saying is shown in larger type.
+- **Which phones:** only phones that support lock screen widgets show it. Pixel phones support them from Android 16 QPR2 (December 2025 update), the Pixel Tablet since 2024. Some Samsung Galaxy phones on One UI 8 or later are reported to allow third-party lock screen widgets; this was not checked. On other phones the home-screen widget works as before.
+- **Adding it (Pixel):** turn on "Widgets on lock screen" in Settings > Display & touch > Lock screen, swipe left on the lock screen to open the widget page, press and hold a widget to edit, then add "Daily Buddha Words". Menu names can differ by device.
+- Tapping the saying on the lock screen asks you to unlock before the app opens.
 
 ### Install and add the widget
 1. Open the APK on your phone and install it (allow installs from this source if asked). Android 7 or newer.
