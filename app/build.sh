@@ -25,7 +25,8 @@ files = [('AndroidManifest.xml', 'gen/AndroidManifest.xml', False), ('resources.
          ('classes.dex', 'classes.dex', False), ('res/mipmap/ic_launcher.png', 'res/mipmap/ic_launcher.png', True),
          ('res/layout/widget.xml', 'gen/res/layout/widget.xml', False), ('res/xml/widget_info.xml', 'gen/res/xml/widget_info.xml', False),
          ('res/drawable/widget_bg.xml', 'gen/res/drawable/widget_bg.xml', False), ('res/drawable/btn_bg.xml', 'gen/res/drawable/btn_bg.xml', False),
-         ('assets/index.html', 'assets/index.html', False), ('assets/quotes.tsv', 'assets/quotes.tsv', False)]
+         ('assets/index.html', 'assets/index.html', False), ('assets/quotes.tsv', 'assets/quotes.tsv', False),
+         ('assets/ic_notify.png', 'assets/ic_notify.png', True)]
 with open('unsigned.apk', 'wb') as fp:
     z = zipfile.ZipFile(fp, 'w')
     for name, path, stored in files:

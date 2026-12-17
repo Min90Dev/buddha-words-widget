@@ -130,7 +130,7 @@ LANG = (sys.argv[2] if len(sys.argv) > 2 else 'ko')
 PKG = 'net.maeum.buddha' if LANG == 'ko' else 'net.maeum.buddha.' + LANG
 LABELS = {'ko': ('부처님 말씀', '오늘의 부처님 말씀'), 'en': ("Buddha's Words", 'Daily Buddha Words')}
 APP_LABEL, WIDGET_LABEL = LABELS[LANG]
-VERSION_CODE, VERSION_NAME = 2, '1.1'
+VERSION_CODE, VERSION_NAME = 3, '1.2'
 TYPES = [
     ('drawable', [('widget_bg', 'res/drawable/widget_bg.xml'), ('btn_bg', 'res/drawable/btn_bg.xml')]),
     ('layout', [('widget', 'res/layout/widget.xml')]),
@@ -147,6 +147,8 @@ A = lambda k, v: ('android', k, v)
 def manifest():
     return ('manifest', [A('versionCode', (T_DEC, VERSION_CODE)), A('versionName', VERSION_NAME), (None, 'package', PKG)], [
         ('uses-sdk', [A('minSdkVersion', (T_DEC, 24)), A('targetSdkVersion', (T_DEC, 34))], []),
+        ('uses-permission', [A('name', 'android.permission.POST_NOTIFICATIONS')], []),
+        ('uses-permission', [A('name', 'android.permission.RECEIVE_BOOT_COMPLETED')], []),
         ('application', [A('label', APP_LABEL), A('icon', ref('mipmap/ic_launcher')), A('allowBackup', TRUE),
                          A('theme', (T_REF, 0x0103012c)), A('hardwareAccelerated', TRUE)], [
             ('activity', [A('name', 'net.maeum.buddha.Main'), A('exported', TRUE), A('launchMode', (T_DEC, 1)),
@@ -163,6 +165,14 @@ def manifest():
                     ('action', [A('name', 'android.intent.action.TIMEZONE_CHANGED')], []),
                 ]),
                 ('meta-data', [A('name', 'android.appwidget.provider'), A('resource', ref('xml/widget_info'))], []),
+            ]),
+            ('receiver', [A('name', 'net.maeum.buddha.Daily'), A('exported', TRUE)], [
+                ('intent-filter', [], [
+                    ('action', [A('name', 'android.intent.action.BOOT_COMPLETED')], []),
+                    ('action', [A('name', 'android.intent.action.MY_PACKAGE_REPLACED')], []),
+                    ('action', [A('name', 'android.intent.action.TIME_SET')], []),
+                    ('action', [A('name', 'android.intent.action.TIMEZONE_CHANGED')], []),
+                ]),
             ]),
         ]),
     ])

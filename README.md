@@ -6,7 +6,7 @@
 
 ## 한국어
 
-매일 자정에 새 말씀으로 바뀌는 **1×4 안드로이드 홈 화면 위젯**과 작은 앱이에요. 인터넷 없이 돌아가고, 권한을 하나도 쓰지 않아요.
+매일 자정에 새 말씀으로 바뀌는 **1×4 안드로이드 홈 화면 위젯**과 작은 앱이에요. 인터넷 없이 돌아가요. 쓰는 권한은 알림과, 휴대폰을 다시 켠 뒤 알림 시간을 다시 맞추는 권한 두 가지뿐이에요.
 
 - 말씀 **620개**: 부처님 말씀 406개(법구경, 숫타니파타, 이티웃따카, 우다나, 니까야, 금강경, 유교경, 화엄경 등)와 불교 문구 214개(선사·고승·보살·장로·장로니의 말과 게송)
 - 모든 말씀에 출처가 있고, 불교 문구에는 누구의 말인지 적었어요. 부처님 말씀으로 잘못 알려진 문구는 넣지 않았어요.
@@ -16,6 +16,12 @@
 ### 내려받기
 - 한국어판: [apk/buddha-widget-ko.apk](apk/buddha-widget-ko.apk)
 - 영문판: [apk/buddha-widget-en.apk](apk/buddha-widget-en.apk) (패키지가 달라 두 앱을 함께 설치할 수 있어요)
+
+### 매일 말씀 알림 (버전 1.2부터)
+매일 정한 시간에 오늘의 말씀을 알림으로 보내 드려요. 위젯에 뜬 말씀과 같은 말씀이고, 알림을 누르면 앱이 열려요.
+- **처음 설정:** 매일 오전 8시에 켜져 있어요. 안드로이드 13 이상에서는 앱을 처음 열 때 알림을 허용할지 물어봐요.
+- **시간 바꾸기·끄기:** 앱의 '오늘' 화면 아래 '매일 말씀 알림'에서 켜고 끄거나 시간을 고를 수 있어요. 알림이 허용되지 않았으면 같은 곳에 '알림 허용하기'가 보여요.
+- 정확한 알람 권한을 쓰지 않아서, 휴대폰 절전 상태에 따라 몇 분 늦게 올 수 있어요. 잠금화면 위젯을 지원하지 않는 휴대폰에서도 알림으로 말씀을 받을 수 있어요.
 
 ### 잠금화면 위젯 (버전 1.1부터)
 위젯을 잠금화면에도 놓을 수 있어요. 잠금화면에 놓으면 글씨가 커져서 한눈에 읽혀요.
@@ -47,7 +53,7 @@ cd app && TOOLS=~/tools bash build.sh ko   # 또는 en  → dist/buddha-widget-k
 
 ## English
 
-A **1×4 Android home-screen widget** (plus a small app) that shows a new Buddhist saying every midnight. Fully offline, no permissions.
+A **1×4 Android home-screen widget** (plus a small app) that shows a new Buddhist saying every midnight. Fully offline. The only permissions are notifications and restarting the daily reminder after the phone reboots.
 
 - **620 sayings**: 406 words of the Buddha (Dhammapada, Sutta Nipata, Itivuttaka, Udana, the Nikayas, Diamond Sutra, the Bequeathed Teaching Sutra, Avatamsaka and more) and 214 sayings of Buddhist teachers (Zen masters, monks, nuns, bodhisattvas).
 - Every saying carries its source, and teachers' sayings name the speaker. Popular quotes misattributed to the Buddha are left out.
@@ -57,6 +63,12 @@ A **1×4 Android home-screen widget** (plus a small app) that shows a new Buddhi
 ### Download
 - English: [apk/buddha-widget-en.apk](apk/buddha-widget-en.apk)
 - Korean: [apk/buddha-widget-ko.apk](apk/buddha-widget-ko.apk) (different package, so both can be installed)
+
+### Daily reminder (from version 1.2)
+Every day at the time you choose, you get today's saying as a notification. It's the same saying the widget shows, and tapping it opens the app.
+- **Default:** on, every day at 8:00 AM. On Android 13 and newer, the app asks for notification permission the first time you open it.
+- **Change the time or turn it off:** in the app, at the bottom of the Today screen, under "Daily reminder". If notifications aren't allowed, an "Allow notifications" button appears there.
+- The app doesn't use the exact-alarm permission, so the reminder can arrive a few minutes late depending on battery saving. Phones without lock screen widgets still get the saying this way.
 
 ### Lock screen widget (from version 1.1)
 The widget can also sit on the lock screen, where the saying is shown in larger type.

@@ -45,6 +45,16 @@ nav button b{display:block;font-size:19px;font-weight:400;margin-bottom:2px}
 nav button.on{color:var(--accent)}
 .about{font-size:13px;color:var(--soft);line-height:1.8;margin:26px 4px 10px}
 .about h3{font-size:14px;color:var(--ink);margin:16px 0 4px}
+.noti{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:18px 0 6px}
+.nrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nt{font-size:15px;font-weight:600}.ns{font-size:12px;color:var(--soft);margin-top:3px;word-break:keep-all}
+.sw{flex:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:.2s}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}
+.sw.on{background:var(--accent)}.sw.on i{left:23px}
+.nrow2{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.nrow2 input{font:inherit;font-size:15px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.nwarn{margin-top:10px;font-size:12px;color:#8a5a22;background:#f3e1c4;border-radius:10px;padding:8px 10px;line-height:1.6;word-break:keep-all}
+.lnk{background:none;color:var(--accent);font-weight:600;text-decoration:underline;padding:0;font-size:12px}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#3b3127;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}
 .toast.on{opacity:.92}
 </style></head>
@@ -55,6 +65,7 @@ nav button.on{color:var(--accent)}
     <div class="lead" id="lead">Today's words</div>
     <div class="card" id="card"></div>
     <div class="breath"><div class="dot"></div>Take a breath and read it slowly</div>
+    <div class="noti" id="noti" style="display:none"></div>
   </section>
   <section class="view" id="v-all">
     <input class="search" id="q" placeholder="Search (e.g. kindness, anger, calm, Dhammapada)">
@@ -67,6 +78,8 @@ nav button.on{color:var(--accent)}
       <div id="stat"></div>
       <div><b>The Buddha</b> marks passages the scriptures give as the Buddha's own words. <b>Buddhist teachers</b> marks words and verses of disciples, Zen masters, monks, nuns and bodhisattvas, each with the speaker named.</div>
       <div>Every line is a fresh rendering from public-domain originals (Pali and classical Chinese) and Bhikkhu Sujato's public-domain (CC0) English, so the wording may differ from translations you know.</div>
+      <h3>Daily reminder</h3>
+      <div>Every day at the time you choose (8:00 AM at first), you get today's saying as a notification. It's the same saying as on the widget. Change the time or turn it off at the bottom of the Today screen. Depending on battery saving, it can arrive a few minutes late.</div>
       <h3>Widget</h3>
       <div>Long-press an empty spot on your home screen, open Widgets and choose 'Daily Buddha Words' to place the 1×4 widget. The words change every midnight, and none repeats until all have been shown. Tap ↻ on the widget for another; tap the text to open this app.</div>
     </div>
@@ -143,5 +156,16 @@ $('backbtn').onclick=()=>go(prevTab);
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
 window.goBack=function(){if(tab==='one'){go(prevTab);return}if(tab!=='today'){go('today');return}if(shown!==curToday){shown=curToday;render();return}location.href='app:exit/0'};
 render();
+let NOTI=P.n===undefined?null:{on:P.n==='1',min:parseInt(P.nt)||480,ok:P.np==='1'};
+window.setNoti=function(n,m,ok){NOTI={on:!!n,min:m,ok:!!ok};renderNoti()};
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function tl(m){const h=Math.floor(m/60),mm=String(m%60).padStart(2,'0');return `${(h+11)%12+1}:${mm} ${h<12?'AM':'PM'}`}
+function renderNoti(){const e=$('noti');if(!NOTI){e.style.display='none';return}e.style.display='';
+  e.innerHTML=`<div class="nrow"><div><div class="nt">Daily reminder</div><div class="ns">${NOTI.on?`Today's saying every day at ${tl(NOTI.min)}`:'Off'}</div></div>
+  <button class="sw ${NOTI.on?'on':''}" aria-label="Turn the daily reminder on or off" onclick="location.href='app:noti/${NOTI.on?0:1}'"><i></i></button></div>
+  ${NOTI.on?`<div class="nrow2"><span>Time</span><input type="time" id="ntime" value="${hhmm(NOTI.min)}"></div>`:''}
+  ${NOTI.on&&!NOTI.ok?`<div class="nwarn">Notifications aren't allowed yet, so no reminder will arrive. <button class="lnk" onclick="location.href='app:nperm/0'">Allow notifications</button></div>`:''}`;
+  const ti=$('ntime');if(ti)ti.onchange=()=>{const [h,mm]=ti.value.split(':').map(Number);if(h>=0&&h<24&&mm>=0&&mm<60)location.href='app:ntime/'+(h*60+mm)}}
+renderNoti();
 </script>
 </body></html>
