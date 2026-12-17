@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buddha's Words</title>
+<style>
+:root{--bg:#f6efe3;--card:#fffaf1;--ink:#3b3127;--soft:#7d6b58;--accent:#b07a3f;--line:#e8dccb;--chip:#efe3d1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Roboto","Noto Sans",sans-serif}
+body{padding-bottom:76px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 6px}
+header h1{font-size:17px;font-weight:600;margin:0;letter-spacing:-.2px}
+header .date{font-size:13px;color:var(--soft)}
+.serif{font-family:"Noto Serif",Georgia,serif}
+main{padding:8px 16px 16px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px 20px;box-shadow:0 6px 24px rgba(120,90,50,.07)}
+.today .lead{font-size:13px;color:var(--soft);margin:6px 4px 12px}
+.big{font-size:22px;line-height:1.6;letter-spacing:0;word-break:keep-all;margin:4px 0 18px}
+.src{font-size:14px;color:var(--accent);word-break:keep-all}
+.orig{font-size:13px;color:var(--soft);margin-top:8px;word-break:keep-all;opacity:.85}
+.tags{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tag{font-size:12px;padding:3px 10px;border-radius:20px;background:var(--chip);color:var(--soft)}
+.tag.b{background:#f3e1c4;color:#8a5a22}
+.acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+button{font:inherit;border:0;cursor:pointer}
+.btn{flex:1 1 40%;padding:12px 10px;border-radius:14px;background:var(--chip);color:var(--ink);font-size:14px}
+.btn.main{background:var(--accent);color:#fff}
+.btn.on{background:#f3e1c4;color:#8a5a22}
+.breath{text-align:center;color:var(--soft);font-size:13px;margin:22px 0 4px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);opacity:.5;margin:10px auto;animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(3.2);opacity:.12}}
+.search{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:15px;color:var(--ink);outline:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:20px;background:var(--chip);color:var(--soft);font-size:13px}
+.chip.on{background:var(--accent);color:#fff}
+.count{font-size:12px;color:var(--soft);margin:8px 2px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0}
+.item .t{font-size:16px;line-height:1.6;word-break:keep-all}
+.item .s{font-size:12px;color:var(--accent);margin-top:6px;word-break:keep-all}
+.empty{text-align:center;color:var(--soft);padding:40px 10px;line-height:1.8;font-size:14px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(255,250,241,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;padding:12px 0 14px;font-size:13px;color:var(--soft)}
+nav button b{display:block;font-size:19px;font-weight:400;margin-bottom:2px}
+nav button.on{color:var(--accent)}
+.about{font-size:13px;color:var(--soft);line-height:1.8;margin:26px 4px 10px}
+.about h3{font-size:14px;color:var(--ink);margin:16px 0 4px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#3b3127;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:.92}
+</style></head>
+<body>
+<header><h1>Buddha's Words</h1><span class="date" id="date"></span></header>
+<main>
+  <section class="view today on" id="v-today">
+    <div class="lead" id="lead">Today's words</div>
+    <div class="card" id="card"></div>
+    <div class="breath"><div class="dot"></div>Take a breath and read it slowly</div>
+  </section>
+  <section class="view" id="v-all">
+    <input class="search" id="q" placeholder="Search (e.g. kindness, anger, calm, Dhammapada)">
+    <div class="chips" id="kinds"></div>
+    <div class="chips" id="themes"></div>
+    <div class="count" id="cnt"></div>
+    <div id="list"></div>
+    <div class="about">
+      <h3>About these words</h3>
+      <div id="stat"></div>
+      <div><b>The Buddha</b> marks passages the scriptures give as the Buddha's own words. <b>Buddhist teachers</b> marks words and verses of disciples, Zen masters, monks, nuns and bodhisattvas, each with the speaker named.</div>
+      <div>Every line is a fresh rendering from public-domain originals (Pali and classical Chinese) and Bhikkhu Sujato's public-domain (CC0) English, so the wording may differ from translations you know.</div>
+      <h3>Widget</h3>
+      <div>Long-press an empty spot on your home screen, open Widgets and choose 'Daily Buddha Words' to place the 1×4 widget. The words change every midnight, and none repeats until all have been shown. Tap ↻ on the widget for another; tap the text to open this app.</div>
+    </div>
+  </section>
+  <section class="view" id="v-fav"><div id="favs"></div></section>
+  <section class="view today" id="v-one">
+    <div class="lead"><span id="backbtn" style="cursor:pointer">← Back</span></div>
+    <div class="card" id="card1"></div>
+  </section>
+</main>
+<nav>
+  <button data-v="today" class="on"><b>☀</b>Today</button>
+  <button data-v="all"><b>❁</b>Browse</button>
+  <button data-v="fav"><b>♡</b>Saved</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const Q=/*DATA*/[];
+const $=id=>document.getElementById(id);
+const P=Object.fromEntries(location.hash.slice(1).split('&').filter(Boolean).map(x=>x.split('=')));
+const TODAY=Math.min(Q.length-1,Math.max(0,parseInt(P.t)||0));
+let shown=Math.min(Q.length-1,Math.max(0,isNaN(parseInt(P.q))?TODAY:parseInt(P.q)));
+let tab='today',prevTab='all',kind='',theme='';
+const THEMES=['Mind','Peace','Compassion','Wisdom','Impermanence','Effort','Patience','Speech','Happiness','Letting go'];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const keyOf=i=>Q[i][3]+'|'+Q[i][2];
+let fav=[];try{fav=JSON.parse(localStorage.getItem('fav')||'[]')}catch(e){}
+const isFav=i=>fav.includes(keyOf(i));
+function toggleFav(i){const k=keyOf(i);fav=isFav(i)?fav.filter(x=>x!==k):[k,...fav];try{localStorage.setItem('fav',JSON.stringify(fav))}catch(e){}toast(isFav(i)?'Saved':'Removed from saved')}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1600)}
+const d=new Date();$('date').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+function cardHTML(i,withNext){
+  const [k,th,t,s,o]=Q[i];
+  return `<div class="tags"><span class="tag ${k==='B'?'b':''}">${k==='B'?'The Buddha':'Buddhist teachers'}</span><span class="tag">${esc(th)}</span></div>
+  <div class="big serif">${esc(t)}</div><div class="src">— ${esc(s)}</div>${o?`<div class="orig serif">${esc(o)}</div>`:''}
+  <div class="acts">
+   <button class="btn ${isFav(i)?'on':''}" onclick="toggleFav(${i});render()">${isFav(i)?'♥ Saved':'♡ Save'}</button>
+   <button class="btn" onclick="location.href='app:share/${i}'">Share</button>
+   ${withNext?`<button class="btn" onclick="shown=rnd(shown);render()">Another</button>`:''}
+   <button class="btn main" onclick="location.href='app:widget/${i}';setTimeout(()=>{TODAYSET(${i})},50)">${i===curToday?'On the widget':'Put on widget'}</button>
+  </div>`}
+let curToday=TODAY,one=null;
+function TODAYSET(i){curToday=i;render()}
+function rnd(c){let i;do{i=Math.floor(Math.random()*Q.length)}while(i===c&&Q.length>1);return i}
+function render(){
+  $('lead').textContent=shown===curToday?'Today\'s words':'Another saying';
+  $('card').innerHTML=cardHTML(shown,true);
+  if(one!==null)$('card1').innerHTML=cardHTML(one,false);
+  if(tab==='all')renderList();
+  if(tab==='fav')renderFav();
+}
+function itemHTML(i){return `<div class="item" onclick="openOne(${i})"><div class="t serif">${esc(Q[i][2])}</div><div class="s">${Q[i][0]==='B'?'The Buddha · ':''}${esc(Q[i][3])}</div></div>`}
+function renderList(){
+  const s=$('q').value.trim();
+  const ids=[];for(let i=0;i<Q.length;i++){const r=Q[i];if(kind&&r[0]!==kind)continue;if(theme&&r[1]!==theme)continue;if(s&&!(r[2]+r[3]+r[4]+r[1]).includes(s))continue;ids.push(i)}
+  $('cnt').textContent=`${ids.length} ${ids.length===1?'saying':'sayings'}`;
+  $('list').innerHTML=ids.length?ids.map(itemHTML).join(''):'<div class="empty">Nothing found.</div>';
+}
+function renderFav(){
+  const ids=fav.map(k=>Q.findIndex((r,i)=>keyOf(i)===k)).filter(i=>i>=0);
+  $('favs').innerHTML=ids.length?`<div class="count">${ids.length} saved</div>`+ids.map(itemHTML).join(''):'<div class="empty">Tap ♡ on words that touch you<br>and they will gather here.</div>';
+}
+function chips(el,list,get,set){el.innerHTML=list.map(([v,l])=>`<button class="chip ${get()===v?'on':''}" data-v="${v}">${l}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;set(b.dataset.v);chips(el,list,get,set);renderList()}}
+chips($('kinds'),[['','All'],['B','The Buddha'],['Z','Buddhist teachers']],()=>kind,v=>kind=v);
+chips($('themes'),[['','All themes'],...THEMES.map(t=>[t,t])],()=>theme,v=>theme=v);
+$('q').oninput=renderList;
+const nb=Q.filter(r=>r[0]==='B').length;
+$('stat').textContent=`${Q.length} in all: ${nb} words of the Buddha and ${Q.length-nb} from Buddhist teachers.`;
+function go(v){if(v!=='one'&&tab!=='one')prevTab=tab;tab=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0);render()}
+function openOne(i){one=i;const p=tab;go('one');prevTab=p}
+$('backbtn').onclick=()=>go(prevTab);
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+window.goBack=function(){if(tab==='one'){go(prevTab);return}if(tab!=='today'){go('today');return}if(shown!==curToday){shown=curToday;render();return}location.href='app:exit/0'};
+render();
+</script>
+</body></html>

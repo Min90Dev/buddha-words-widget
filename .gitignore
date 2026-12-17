@@ -1,0 +1,10 @@
+# signing keys are private: never commit them
+app/keys/
+app/gen/
+app/gen-src/
+app/assets/
+app/classes/
+app/unsigned.apk
+*.class
+dist/
+app/classes.dex
